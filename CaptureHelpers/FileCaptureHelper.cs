@@ -54,7 +54,7 @@ sealed class FileCaptureHelper : CaptureHelper {
     static ISampleProvider CreateSampleProvider(WaveStream wave) {
         var result = wave.ToSampleProvider().ToMono();
         if(result.WaveFormat.SampleRate != Analysis.SAMPLE_RATE) {
-            result = new WdlResamplingSampleProvider(result, Analysis.SAMPLE_RATE);
+            result = new WdlResamplingSampleProvider(result, Analysis.SAMPLE_RATE, WdlResamplerQuality.Linear);
         }
         return result;
     }
