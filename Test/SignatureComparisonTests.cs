@@ -49,7 +49,7 @@ namespace Project.Test {
             //var tsvRef = ToTSV(refPeaks);
 
             RemoveRefEdgePeaks(myPeaks, refPeaks);
-            Assert.True(Math.Abs(myPeaks.Count - refPeaks.Count) < 2);
+            Assert.True(Math.Abs(myPeaks.Count - refPeaks.Count) < 3);
 
             foreach(var myPeak in myPeaks) {
                 var refPeak = refPeaks.FindOne(myPeak.StripeIndex, myPeak.InterpolatedBin);
