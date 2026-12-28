@@ -27,7 +27,7 @@ jobs:
 
     - uses: actions/setup-dotnet@v6
       with:
-        dotnet-version: 10
+        dotnet-version: 11
 
     - uses: github/codeql-action/init@v4
       with:

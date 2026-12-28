@@ -23,7 +23,7 @@ jobs:
 
     - uses: actions/setup-dotnet@v6
       with:
-        dotnet-version: 10
+        dotnet-version: 11
 
     - run: dotnet format Project.csproj --verify-no-changes
 
@@ -35,7 +35,7 @@ jobs:
 
     - uses: actions/setup-dotnet@v6
       with:
-        dotnet-version: 10
+        dotnet-version: 11
 
     - run: dotnet test --output Detailed
 
@@ -54,8 +54,8 @@ jobs:
         - { os: macos-26, rid: osx-arm64 }
 
     env:
-      OUT_DIR: ./bin/Release/net10.0/${{ matrix.rid }}/native
-      OUT_BIN: ./bin/Release/net10.0/${{ matrix.rid }}/native/Shazam.${{ matrix.rid }}
+      OUT_DIR: ./bin/Release/net11.0/${{ matrix.rid }}/native
+      OUT_BIN: ./bin/Release/net11.0/${{ matrix.rid }}/native/Shazam.${{ matrix.rid }}
       TEST_FILE: TestData/test.mp3
       TEST_TRACK_SLUG: doo-uap
 
@@ -66,7 +66,7 @@ jobs:
 
     - uses: actions/setup-dotnet@v6
       with:
-        dotnet-version: 10
+        dotnet-version: 11
 
     - run: dotnet publish --sc -c Release -r ${{ matrix.rid }}
 
